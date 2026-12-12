@@ -150,6 +150,11 @@ describe('settings and empty states', () => {
     expect(container.querySelectorAll('a.bg-primary')).toHaveLength(1);
     expect(container.querySelector('a.bg-primary')?.getAttribute('href')).toBe('/stats');
   });
+  it('shows progress for the first word even when the percentage is below one', () => {
+    localStorage.setItem(KEYS.records, JSON.stringify({ the: { wordId: 'the', dueDate: '2999-01-01', reps: 1 } }));
+    render(h(StatsPage));
+    expect(container.textContent).toContain('不足 1%');
+  });
   it('does not claim 100 percent accuracy before any practice', () => {
     render(h(StatsPage));
     expect(container.textContent).not.toContain('100%');

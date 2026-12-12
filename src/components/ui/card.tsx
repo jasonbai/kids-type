@@ -1,12 +1,10 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '../../lib/utils';
 
-/* 样式配方对齐 shadcn/ui Card（rounded-xl border bg-card shadow-sm） */
-
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('rounded-xl border bg-card text-card-foreground shadow-sm', className)}
+      className={cn('rounded-[22px] border bg-card text-card-foreground shadow-(--sheet-shadow)', className)}
       {...props}
     />
   );

@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'pwa.svg'],
+      includeAssets: ['favicon.svg'],
       manifest: {
         name: '单词打字练习 · KET/PET',
         short_name: '单词打字',
@@ -18,15 +18,15 @@ export default defineConfig({
         lang: 'zh-CN',
         display: 'standalone',
         orientation: 'landscape',
-        theme_color: '#3b82f6',
-        background_color: '#f8fafc',
+        theme_color: '#206653',
+        background_color: '#f8f9f3',
         icons: [
-          { src: 'pwa.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+          { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
       workbox: {
         // 词库已 import 进包：预缓存全部构建产物即可完全离线（含打字机音效录音）
-        globPatterns: ['**/*.{js,css,html,svg,woff2,ogg}'],
+        globPatterns: ['**/*.{js,css,html,svg,webp,woff2,ogg}'],
       },
     }),
   ],

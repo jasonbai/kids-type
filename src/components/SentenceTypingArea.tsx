@@ -15,7 +15,7 @@ interface Props {
  */
 export default function SentenceTypingArea({ sentence, nextIndex, wrongIndex = null }: Props) {
   return (
-    <div className="flex max-w-2xl flex-wrap items-center justify-center gap-x-0.5 gap-y-1 font-mono text-2xl font-bold leading-relaxed select-none md:text-3xl">
+    <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-0.5 gap-y-1 font-mono text-2xl font-bold leading-relaxed select-none md:text-3xl">
       {sentence.split('').map((ch, i) => {
         const state =
           i === wrongIndex ? 'wrong' : i < nextIndex ? 'done' : i === nextIndex ? 'target' : 'pending';

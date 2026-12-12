@@ -1,0 +1,19 @@
+# 单词打字插画
+
+两幅插画均通过内置 image_gen 生成，编码为 WebP 后由 PWA 预缓存。文字与控件都由页面渲染，插画不承载操作说明。
+
+## 首页草地
+
+[meadow.webp](../../public/meadow.webp) 为 2172 × 724 像素。桌面端左侧留给今日任务，窄屏下插画放到按钮下方，保留右侧的小猫。
+
+原始提示词
+
+> Create an original landscape illustration as an extremely wide panoramic banner, aspect ratio 3:1. ART only. No typography, no letters, no UI, no frames. This is for a beautiful playful and refined Japanese children's picture book, with tangible colored pencil grain, soft gouache on paper, subtle overprinted textures, crisp appealing silhouettes, layered flat hand drawn shapes and lovely small details. Airy luminous spring morning. Left 45% MUST be very light and quiet negative space (pale mint cream sky, soft near-white haze, a tiny wisp, and only very low meadow at bottom edge) for adding dark text later. At 74% of width is the large hero of the scene: an extremely cute simple chubby orange tabby kitten with little darker stripes, round black dot eyes and tiny smile, pale pink cheeks, white muzzle, cream belly and paws, wearing a deep teal green scarf windblown to the right. It is sitting on a grassy hill happily typing on a small open warm off-white laptop with a little dark green leaf emblem on the back, front 3/4 view facing slightly left, paws on keys, striped tail curves upwards on right. The cat should be big and iconic with charming expression and strong warm orange color, occupies around 68% of entire banner height, whole ears and paws in frame with breathing space. A tiny yellow chick next to laptop, a couple stacked colorful closed books next to the cat. A small white folded paper airplane swoops through the blue above and to the left of the cat, with a playful curly dotted flight path. Background on right: soft pale turquoise sky, fluffy ivory clouds, layered rolling misty blue-green hills, stylized trees on the far right. Foreground lush sage and light yellow-green grassy meadow, scattered tiny white daisies and buttercups, painterly leafy plants at bottom corners. Quiet left half, rich right half. Warm, peaceful, fresh, sophisticated illustration with a lot of soul. No dark outlines, no gradients of saturated color, no 3D, no realism, no text anywhere. Full bleed. Very wide horizontal 3:1 panorama.
+
+## 练习入口
+
+[books.webp](../../public/books.webp) 是 1086 × 362 像素的透明精灵图。从左至右依次对应新词、复习和错题本。替换时保持三等分，避免相邻图案露出。
+
+原始提示词
+
+> Create one 3:1 extremely wide TRANSPARENT sprite sheet of three separate spot illustrations for a children's picture book about learning. Same gorgeous textured colored pencil and gouache style, bright, charming, soft hand-drawn silhouettes, no harsh outlines, detailed painted grain like a fine Japanese illustration. Three evenly spaced individual objects, centered respectively at 16.66%, 50%, 83.33% width and 50% height. Each object occupies 25% of image width, similar scale, inside its own third. Large clear transparent gaps between them, no overlapping, no borders, no background, subtle small contact shadows only. LEFT: a lovely perspective view of an OPEN book with a thick rich turquoise teal cover, cream pages gently curving with a few lines, golden ribbon bookmark, and a bright green little two-leaf sprout growing out from the crease, a couple of tiny golden sparkles. MIDDLE: a stack of two thick closed books (bottom royal periwinkle blue with cream pages and top sky blue with ribbon bookmark), a small classic round pale yellow alarm clock with gold bells and visible dark hands leaning against the books in front. RIGHT: an adorable closed coral salmon red slightly angled spiral notebook, cream paper, with a tiny white daisy sticker on its front cover, a large yellow sharpened pencil leaning diagonally against its right side, and tiny gold sparkles. No writing or words, no characters. Premium friendly illustrative quality. Transparent background.

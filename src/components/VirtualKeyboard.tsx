@@ -36,13 +36,13 @@ export default function VirtualKeyboard({ targetChar, wrongChar, keyRefs }: Prop
         ref={(el) => setRef(ch, el)}
         aria-label={`键 ${label}`}
         className={cn(
-          'relative flex min-w-0 h-10 flex-col items-center justify-center rounded-xl border-2 bg-card font-mono font-semibold text-foreground transition-all duration-150 md:h-12',
+          'keycap relative flex min-w-0 h-10 flex-col items-center justify-center rounded-md sm:rounded-lg border-2 bg-card font-mono font-semibold text-foreground transition-all duration-150 md:h-12',
           isWide ? 'flex-1 text-sm' : ch === PERIOD_KEY ? 'w-10 text-base' : 'flex-1 text-base md:text-xl',
           isWrong
             ? 'border-wrong bg-wrong/10 soft:bg-wrong-soft text-wrong shadow-md'
             : isTarget
-              ? 'border-current shadow-md soft:bg-target-soft soft:after:absolute soft:after:bottom-1 soft:after:h-0.5 soft:after:w-4 soft:after:rounded soft:after:bg-target'
-              : 'border-input',
+              ? 'border-current shadow-md bg-target/15 soft:bg-target-soft soft:after:absolute soft:after:bottom-1 soft:after:h-0.5 soft:after:w-4 soft:after:rounded soft:after:bg-target'
+              : 'border-border border-b-4 shadow-xs',
         )}
         style={
           isTarget && !isWrong ? {

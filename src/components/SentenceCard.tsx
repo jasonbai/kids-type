@@ -2,7 +2,6 @@ import { Volume2 } from 'lucide-react';
 import type { Sentence, Word } from '../types';
 import { cn } from '../lib/utils';
 import { Button } from './ui/button';
-import { Card } from './ui/card';
 
 interface Props {
   word: Word;
@@ -19,9 +18,9 @@ export default function SentenceCard({ word, sentence, celebrating, badge, onSpe
   const parts = sentence.en.split(new RegExp(`\\b(${word.word})\\b`, 'g'));
 
   return (
-    <Card className="relative w-full select-none px-6 py-4 text-center">
+    <div className="relative w-full select-none text-center">
       {badge && (
-        <span className="absolute left-4 top-4 rounded-md bg-review/10 soft:bg-review-soft px-2.5 py-1 text-sm font-semibold text-review">
+        <span className="mb-2 inline-block sm:absolute sm:left-0 sm:top-0 rounded-md bg-review/10 soft:bg-review-soft px-2.5 py-1 text-sm font-semibold text-review">
           {badge}
         </span>
       )}
@@ -30,7 +29,7 @@ export default function SentenceCard({ word, sentence, celebrating, badge, onSpe
         <span className="break-all text-lg font-bold tracking-wide text-foreground">{word.word}</span>
         <span className="font-mono">{word.phonetic}</span>
         <span className="hidden max-w-56 truncate sm:inline">{word.meaning}</span>
-        <Button variant="ghost" size="icon" onClick={onSpeak} aria-label="再听一遍" title="再听一遍">
+        <Button variant="secondary" className="rounded-full text-primary" size="icon" onClick={onSpeak} aria-label="再听一遍" title="再听一遍">
           <Volume2 className="size-4" />
         </Button>
       </div>
@@ -53,6 +52,6 @@ export default function SentenceCard({ word, sentence, celebrating, badge, onSpe
       </p>
 
       <p className="mt-1.5 text-base text-muted-foreground">{sentence.cn}</p>
-    </Card>
+    </div>
   );
 }

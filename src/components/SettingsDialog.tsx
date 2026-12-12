@@ -180,9 +180,9 @@ export default function SettingsDialog({ open, onClose }: Props) {
   return (
     <dialog ref={dialogRef} aria-labelledby="settings-title" onCancel={onClose}
       onClick={(e) => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose(); } }}
-      className="settings-dialog fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-xl border bg-background p-5 text-foreground shadow-lg backdrop:bg-black/50">
-        <div className="mb-5 flex min-h-11 items-center justify-between">
-          <h2 id="settings-title" className="flex items-center gap-2 text-lg font-semibold">
+      className="settings-dialog fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-3xl border bg-card px-5 pb-6 sm:px-7 text-foreground shadow-xl backdrop:bg-black/35 backdrop:backdrop-blur-sm">
+        <div className="sticky top-0 z-10 mb-5 flex min-h-16 items-center justify-between border-b bg-card">
+          <h2 id="settings-title" className="flex items-center gap-2 text-xl font-bold">
             <SettingsIcon className="size-5 text-muted-foreground" />
             设置
           </h2>
@@ -195,8 +195,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
           </button>
         </div>
 
-        <div className="space-y-6">
-          <h3 className="text-lg font-semibold">声音与提示</h3>
+        <div className="space-y-5">
           {/* 朗读 */}
           <section className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
@@ -215,7 +214,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
                 step={0.05}
                 value={s.rate}
                 onChange={(e) => patch({ rate: Number(e.target.value) })}
-                className="w-full accent-target"
+                className="w-full accent-primary"
               />
             </label>
             <label className="block">
@@ -252,7 +251,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
                 type="checkbox"
                 checked={s.keySound}
                 onChange={(e) => patch({ keySound: e.target.checked })}
-                className="size-4 accent-target"
+                className="size-5 accent-primary"
               />
             </label>
             <label className="block">
@@ -269,19 +268,20 @@ export default function SettingsDialog({ open, onClose }: Props) {
                 step={0.05}
                 value={s.keySoundVolume}
                 onChange={(e) => patch({ keySoundVolume: Number(e.target.value) })}
-                className="w-full accent-target"
+                className="w-full accent-primary"
               />
             </label>
           </section>
 
-          <section className="space-y-4" aria-label="练习提示">
+          <section className="space-y-2" aria-label="练习提示">
+            <h3 className="text-sm font-semibold text-muted-foreground">练习提示</h3>
             <label className="flex min-h-11 items-center justify-between">
               <span className="text-sm font-medium">键盘指引（虚拟键盘）</span>
               <input
                 type="checkbox"
                 checked={s.showKeyboard}
                 onChange={(e) => patch({ showKeyboard: e.target.checked })}
-                className="size-4 accent-target"
+                className="size-5 accent-primary"
               />
             </label>
             <div>
@@ -299,7 +299,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
                   checked={s.showHandGuide}
                   disabled={!s.showKeyboard}
                   onChange={(e) => patch({ showHandGuide: e.target.checked })}
-                  className="size-4 accent-target disabled:opacity-40"
+                  className="size-5 accent-primary disabled:opacity-40"
                 />
               </label>
               {!s.showKeyboard && (
@@ -338,7 +338,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
                 step={1}
                 value={s.dailyNewWords}
                 onChange={(e) => patch({ dailyNewWords: Number(e.target.value) })}
-                className="w-full accent-target"
+                className="w-full accent-primary"
               />
             </label>
             <label className="block">
@@ -355,7 +355,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
                 step={100}
                 value={s.wordIntervalMs}
                 onChange={(e) => patch({ wordIntervalMs: Number(e.target.value) })}
-                className="w-full accent-target"
+                className="w-full accent-primary"
               />
             </label>
             <div>

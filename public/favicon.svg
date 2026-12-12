@@ -1,4 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#3b82f6"/>
-  <text x="32" y="42" font-family="ui-monospace, monospace" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">ab</text>
+  <path fill="#176859" d="M14 47Q28 52 49 46C56 47 53 56 49 57Q32 64 16 57C12 56 11 50 14 47"/>
+  <path fill="#298977" d="M42 54Q51 50 62 53L58 57L60 61Q46 62 42 54"/>
+  <path fill="#ffad46" d="M6 25Q4 -2 12 4L26 13Q32 12 38 13L52 4Q60 -2 58 25C68 46 53 54 32 54S-4 46 6 25"/>
+  <path fill="#f78061" d="M11 21L10 9L20 16ZM53 21L54 9L44 16Z"/>
+  <path fill="#e8822a" d="M29 13Q32 12 35 13Q31 33 29 13M21 11L26 14Q26 26 21 11M43 11L38 14Q38 26 43 11M4 29Q19 32 3 34M3 36Q17 37 4 41M60 29Q45 32 61 34M61 36Q47 37 60 41"/>
+  <path fill="#fff5df" d="M9 49Q14 48 23 39Q32 29 41 39Q48 47 55 49Q48 55 32 55T9 49"/>
+  <g fill="#392f26">
+    <ellipse cx="20" cy="32" rx="2.8" ry="3.6"/>
+    <ellipse cx="44" cy="32" rx="2.8" ry="3.6"/>
+    <path d="M29 36Q32 35 35 36Q36 38 32 40Q28 38 29 36"/>
+  </g>
+  <path d="M25 41Q28 45 32 40Q36 45 39 41" fill="none" stroke="#392f26" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#ff8060">
+    <ellipse cx="14" cy="39" rx="5" ry="3"/>
+    <ellipse cx="50" cy="39" rx="5" ry="3"/>
+  </g>
 </svg>

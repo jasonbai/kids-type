@@ -32,6 +32,7 @@ export default function ThemeSwitch() {
     };
   }, [open]);
 
+  const ThemeIcon = OPTIONS.find(option => option.value === theme)!.icon;
   return (
     <div ref={rootRef} className="relative">
       <button
@@ -39,18 +40,15 @@ export default function ThemeSwitch() {
         aria-label="切换主题"
         aria-expanded={open}
         title="切换主题"
-        className="relative inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2 text-base transition hover:bg-accent"
+        className="tool-button"
       >
-        <span className="relative inline-flex size-5 items-center justify-center">{theme === 'soft-paper' ? <Leaf className="size-[1.15rem]" /> : <>
-          <Sun className="size-[1.15rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-          <Moon className="absolute size-[1.15rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-        </>}</span>主题
+        <ThemeIcon />
       </button>
 
       {open && (
         <div
           role="menu"
-          className="absolute left-1/2 -translate-x-1/2 top-11 z-50 min-w-36 overflow-hidden rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+          className="absolute -right-10 top-12 z-50 w-44 overflow-hidden rounded-2xl border bg-popover p-1.5 text-popover-foreground shadow-md"
         >
           {OPTIONS.map(({ value, label, icon: Icon }) => (
             <button

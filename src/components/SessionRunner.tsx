@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Flame, PartyPopper, RotateCcw, Rocket, Star, TriangleAlert } from 'lucide-react';
+import { BookArt, type BookKind } from './StudyArt';
+import { ArrowRight, Flame, PartyPopper, RotateCcw, Star, TriangleAlert } from 'lucide-react';
 import type { PracticeMode } from '../types';
 import { type SessionItem, itemUnit } from '../lib/session-items';
 import { speak } from '../lib/speech';
@@ -23,6 +24,7 @@ import { Card } from './ui/card';
 interface Props {
   /** 会话标题（空态与摘要文案用） */
   title: string;
+  kind?: BookKind;
   items: SessionItem[];
   /** 当前练习模式（切换即写设置并重建条目） */
   mode: PracticeMode;
@@ -34,7 +36,7 @@ interface Props {
 }
 
 /** 通用打字会话 UI：新词练习 / 复习 / 错词专项共用 */
-export default function SessionRunner({ title, items, mode, badge, onResult, onRebuild }: Props) {
+export default function SessionRunner({ title, kind = 'new', items, mode, badge, onResult, onRebuild }: Props) {
   const { state, dispatch } = useLearning();
   const { rate, voiceURI, wordIntervalMs, showHandGuide, showKeyboard } = state.settings;
   /** 用户点击开始后，将焦点移到练习区域。 */
@@ -124,20 +126,11 @@ export default function SessionRunner({ title, items, mode, badge, onResult, onR
   if (items.length === 0) {
     return (
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-4 py-16">
-        <Card className="px-6 py-12 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted">
-            <PartyPopper className="size-6 text-muted-foreground" />
-          </span>
-          <p className="mt-4 text-lg font-semibold">今日没有{title}任务</p>
-          <p className="mt-1 text-sm text-muted-foreground">休息一下，或去看看别的练习</p>
-          <span className="mt-6 inline-flex">
-            <Link
-              to="/"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-8 text-base font-medium text-primary-foreground shadow-xs transition hover:bg-primary/90"
-            >
-              回首页，看看今天练什么
-            </Link>
-          </span>
+        <Card className="lesson-panel">
+          <BookArt kind={kind} />
+          <h1 className="text-2xl font-bold">{kind === 'review' ? '今天没有要复习的单词' : `今天没有${title}任务`}</h1>
+          <p className="text-muted-foreground">休息一下，或去看看别的练习</p>
+          <Link to="/" className="start-link bg-primary">回到今日任务</Link>
         </Card>
       </main>
     );
@@ -154,12 +147,16 @@ export default function SessionRunner({ title, items, mode, badge, onResult, onR
       )}
 
       {showStartScreen ? (
-        <Card className="my-8 items-center gap-5 px-5 py-10 text-center">
-          <h1 className="text-2xl font-bold">准备好了吗？</h1>
-          <p className="text-base leading-8">先听单词 → 看亮起的键 → 用提示的手指按下去。</p>
+        <Card className="lesson-panel">
+          <BookArt kind={kind} />
+          <h1 className="text-3xl font-bold">准备好了吗？</h1>
+          <p className="mb-3 text-balance leading-7 text-muted-foreground">
+            {showKeyboard ? '先听发音，再按亮起的键。' : '先听发音，再跟着字母打字。'}
+            {showKeyboard && showHandGuide && '注意看手指提示哦。'}
+          </p>
           <ModeSwitcher mode={mode} onChange={(m) => dispatch({ type: 'SETTINGS', patch: { practiceMode: m } })} />
-          <Button size="lg" onClick={() => { beginSession(); setStartedOnce(true); }}><Rocket />开始{title}</Button>
-          <p className="text-sm text-muted-foreground">使用实体键盘，按错也没关系。</p>
+          <Button className="start-link" size="lg" onClick={() => { beginSession(); setStartedOnce(true); }}>开始{title}<ArrowRight className="size-5" /></Button>
+          <p className="mt-2 text-sm text-muted-foreground">使用实体键盘，按错也没关系。</p>
         </Card>
       ) : phase === 'done' && summary ? (
         <div className="flex min-h-0 flex-1 flex-col justify-center">
@@ -209,8 +206,8 @@ export default function SessionRunner({ title, items, mode, badge, onResult, onR
       ) : (
         current && (
           <>
-            {/* 顶栏：题目进度和跳过，详细统计默认收起。 */}
-            <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-medium text-muted-foreground">
+            {/* 进度和实时统计 */}
+            <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 text-sm sm:gap-x-4 font-medium text-muted-foreground">
               <span className="flex items-center gap-2">
                 {title} · 第 {index + 1} / {total} {unit}
                 {combo >= 2 && (
@@ -220,13 +217,16 @@ export default function SessionRunner({ title, items, mode, badge, onResult, onR
                   </span>
                 )}
               </span>
-              <div role="progressbar" aria-label="已处理题目" aria-valuemin={0} aria-valuemax={total} aria-valuenow={processed} className="h-2 min-w-16 flex-1 overflow-hidden rounded-full bg-muted">
+              <div role="progressbar" aria-label="已处理题目" aria-valuemin={0} aria-valuemax={total} aria-valuenow={processed} className="h-2 min-w-6 flex-1 overflow-hidden rounded-full bg-muted">
                 <div
                   className="h-full rounded-full bg-correct transition-all duration-300"
                   style={{ width: `${(processed / total) * 100}%` }}
                 />
               </div>
 
+              <section aria-label="练习详情" className="order-last flex w-full justify-center md:order-none md:w-auto">
+                <StatPanel elapsedSec={elapsedSec} correctKeys={correctKeys} wrongKeys={wrongKeys} />
+              </section>
               <Button
                 variant="ghost"
                 size="sm"
@@ -238,67 +238,65 @@ export default function SessionRunner({ title, items, mode, badge, onResult, onR
             </div>
 
             {total > items.length && <p role="status" className="text-sm text-review">再巩固一下：新增 {total - items.length} 项</p>}
-            <section aria-label="练习详情" className="space-y-2 rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">
-              <h2 className="font-medium">练习详情</h2>
-              <StatPanel elapsedSec={elapsedSec} correctKeys={correctKeys} wrongKeys={wrongKeys} />
-            </section>
-
             {/* 中部：卡片 + 打字区 + 键盘作为一个分组整体居中 */}
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5">
-              {isSentence && current.sentence ? (
-                <SentenceCard
-                  word={current.word}
-                  sentence={current.sentence}
-                  celebrating={phase === 'celebrating'}
-                  badge={badge}
-                  onSpeak={() => speak(current.text, speakOptions)}
-                />
-              ) : (
-                <WordCard
-                  word={current.word}
-                  celebrating={phase === 'celebrating'}
-                  badge={badge}
-                  onSpeak={() => speak(current.word.word, speakOptions)}
-                />
-              )}
-
-              <div ref={inputRef} tabIndex={0} role="group" aria-label="打字练习区" aria-describedby="typing-help"
-                onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-                onClick={() => inputRef.current?.focus()}
-                className="w-full cursor-text space-y-3 rounded-xl p-3">
-                <p className="text-center text-sm text-muted-foreground">{focused ? '可以开始打字啦' : '点击这里，或用 Tab 回到这里继续打字'}</p>
-                {isSentence ? (
-                  <SentenceTypingArea
-                    sentence={current.text}
-                    nextIndex={inputLen}
-                    wrongIndex={wrongIndex}
+            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4">
+              <Card className="w-full p-4 sm:p-5">
+                {isSentence && current.sentence ? (
+                  <SentenceCard
+                    word={current.word}
+                    sentence={current.sentence}
+                    celebrating={phase === 'celebrating'}
+                    badge={badge}
+                    onSpeak={() => speak(current.text, speakOptions)}
                   />
                 ) : (
-                  <TypingArea word={current.text} nextIndex={inputLen} wrongIndex={wrongIndex} />
+                  <WordCard
+                    word={current.word}
+                    celebrating={phase === 'celebrating'}
+                    badge={badge}
+                    onSpeak={() => speak(current.word.word, speakOptions)}
+                  />
                 )}
-                {hint && nextChar ? (
-                  <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                    <span className="h-3 w-3 rounded-full" style={{ backgroundColor: `var(--finger-guide, ${hint.color})` }} />
-                    用<b className="text-foreground">{hint.label}</b>
-                    按{' '}
-                    <b className="font-mono uppercase text-foreground">
-                      {nextChar === ' ' ? '空格' : nextChar}
-                    </b>{' '}
-                    键
-                  </p>
-                ) : (
-                  <p className="text-center text-sm text-correct">✨ 太棒了！</p>
-                )}
-                <p id="typing-help" className="text-center text-sm text-muted-foreground">按错不用删除，按对的键就能继续</p>
-                {wrongIndex !== null && <p role="status" className="rounded-lg border-2 border-target p-2 text-center text-target">试试{showKeyboard ? '亮起的 ' : '实体键盘上的 '}{nextChar === ' ' ? '空格' : nextChar?.toUpperCase()} 键</p>}
-              </div>
 
-              {showKeyboard && <p className="text-center text-sm text-muted-foreground">键位提示图 · 请按实体键盘上的按键</p>}
+                <div ref={inputRef} tabIndex={0} role="group" aria-label="打字练习区" aria-describedby="typing-help"
+                  onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+                  onClick={() => inputRef.current?.focus()}
+                  className="mt-3 w-full cursor-text space-y-3 rounded-xl bg-background p-3">
+                  {!focused && <p className="text-center text-sm text-target">点击这里，或用 Tab 回到这里继续打字</p>}
+                  {isSentence ? (
+                    <SentenceTypingArea
+                      sentence={current.text}
+                      nextIndex={inputLen}
+                      wrongIndex={wrongIndex}
+                    />
+                  ) : (
+                    <TypingArea word={current.text} nextIndex={inputLen} wrongIndex={wrongIndex} />
+                  )}
+                  {hint && nextChar ? (
+                    <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: `var(--finger-guide, ${hint.color})` }} />
+                      用<b className="text-foreground">{hint.label}</b>
+                      按{' '}
+                      <b className="font-mono uppercase text-foreground">
+                        {nextChar === ' ' ? '空格' : nextChar}
+                      </b>{' '}
+                      键
+                    </p>
+                  ) : (
+                    <p className="text-center text-sm text-correct">✨ 太棒了！</p>
+                  )}
+                </div>
+                <p id="typing-help" role="status" className="mt-3 text-center text-sm text-muted-foreground">
+                  {wrongIndex !== null
+                    ? <strong className="text-wrong">试试{showKeyboard ? '亮起的 ' : '实体键盘上的 '}{nextChar === ' ' ? '空格' : nextChar?.toUpperCase()} 键，按错不用删除</strong>
+                    : '请用实体键盘输入，按错不用删除'}
+                </p>
+              </Card>
               {/* 保留指法图空间 */}
               {showKeyboard && (
                 <section
                   ref={boardRef}
-                  className={`relative w-full shrink-0 rounded-xl border bg-card px-2 pt-3 shadow-sm ${showHandGuide ? 'pb-32' : 'pb-3'}`}
+                  className={`relative w-full shrink-0 rounded-[22px] border bg-card px-2 pt-4 shadow-(--sheet-shadow) ${showHandGuide ? 'pb-[min(23vw,144px)]' : 'pb-4'}`}
                 >
                   <VirtualKeyboard targetChar={nextChar} wrongChar={wrongChar} keyRefs={keyRefs} />
                   {showHandGuide && (

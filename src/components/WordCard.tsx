@@ -1,7 +1,6 @@
 import { Volume2 } from 'lucide-react';
 import type { Word } from '../types';
 import { Button } from './ui/button';
-import { Card } from './ui/card';
 
 interface Props {
   word: Word;
@@ -15,9 +14,9 @@ interface Props {
 /** 紧凑词卡：单词本体由打字格子展示，这里只保留中号单词 + 音标释义 + 发音按钮 */
 export default function WordCard({ word, celebrating, badge, onSpeak }: Props) {
   return (
-    <Card className="relative w-full select-none px-6 py-5 text-center">
+    <div className="relative w-full select-none text-center">
       {badge && (
-        <span className="absolute left-4 top-4 rounded-md bg-review/10 soft:bg-review-soft px-2.5 py-1 text-sm font-semibold text-review">
+        <span className="mb-2 inline-block sm:absolute sm:left-0 sm:top-0 rounded-md bg-review/10 soft:bg-review-soft px-2.5 py-1 text-sm font-semibold text-review">
           {badge}
         </span>
       )}
@@ -31,7 +30,7 @@ export default function WordCard({ word, celebrating, badge, onSpeak }: Props) {
           {word.word}
         </div>
         <Button
-          variant="ghost"
+          variant="secondary" className="rounded-full text-primary"
           size="icon"
           onClick={onSpeak}
           aria-label="再听一遍"
@@ -48,6 +47,6 @@ export default function WordCard({ word, celebrating, badge, onSpeak }: Props) {
           {word.meaning}
         </div>
       )}
-    </Card>
+    </div>
   );
 }

@@ -15,15 +15,15 @@ interface Props {
 /** 手部轮廓色：保留原主题，纸感使用独立边界色 */
 const OUTLINE = 'var(--hand-outline, #94a3b8)';
 /** 静止时指尖距键盘底边的间隙（中指最长、小指最短） */
-const REST_TIP_GAP: Record<FingerNo, number> = { 1: 12, 2: 5, 3: 10, 4: 21 };
+const REST_TIP_GAP: Record<FingerNo, number> = { 1: 22, 2: 15, 3: 21, 4: 33 };
 /** 手指半宽 */
-const FINGER_R: Record<FingerNo, number> = { 1: 8, 2: 8.4, 3: 8, 4: 7 };
+const FINGER_R: Record<FingerNo, number> = { 1: 10, 2: 10, 3: 9.5, 4: 8.5 };
 /** 指根线距键盘底边 */
 const BASE_Y_GAP = 80;
 /** 相邻指根横向间距：手掌收拢，指尖才展开到各自键位 */
-const KNUCKLE_SPACING = 20;
+const KNUCKLE_SPACING = 24;
 /** 指尖横向朝基准键收拢的比例，1 = 精确对齐键心 */
-const TIP_PULL = 0.85;
+const TIP_PULL = 0.65;
 /** 活动手指指尖朝目标键横向偏移的比例 */
 const ACTIVE_PULL = 0.4;
 
@@ -101,21 +101,21 @@ function buildHand(
   const bxMin = Math.min(...fingers.map((f) => f.bx));
   const bxMax = Math.max(...fingers.map((f) => f.bx));
   const palm = {
-    x: bxMin - 10 * s,
-    y: baseY - 8 * s,
-    w: bxMax - bxMin + 20 * s,
-    h: 42 * s,
-    rx: 18 * s,
+    x: bxMin - 12 * s,
+    y: baseY - 12 * s,
+    w: bxMax - bxMin + 24 * s,
+    h: 51 * s,
+    rx: 21 * s,
   };
-  // 拇指从掌根内侧（两手之间）斜向下伸出
+  // 拇指伸向键盘中央的空格键
   const dir = side === 'L' ? 1 : -1;
   const inner = side === 'L' ? palm.x + palm.w : palm.x;
   const thumb = {
     x1: inner - dir * 4 * s,
     y1: baseY + 16 * s,
-    x2: inner + dir * 28 * s,
-    y2: baseY + 36 * s,
-    r: 7.5 * s,
+    x2: inner + dir * 33 * s,
+    y2: baseY - 14 * s,
+    r: 11 * s,
   };
   return { fingers, palm, thumb };
 }
@@ -125,7 +125,7 @@ function extendFinger(rest: FingerGeo, keyCx: number, kbBottom: number, s: numbe
   return {
     ...rest,
     tx: rest.tx + (keyCx - rest.tx) * ACTIVE_PULL,
-    ty: kbBottom + 10 * s,
+    ty: kbBottom + 15 * s,
   };
 }
 
@@ -235,35 +235,18 @@ export default function FingerGuide({ containerRef, keyRefs, targetChar, wrongCh
       height="100%"
       aria-hidden="true"
     >
-      {geo.hands.map((hand, hi) => (
+      {/* Draw the outline first, then fill the overlapping shapes as one hand. */}
+      {geo.hands.map(({ palm, thumb, fingers }, hi) => (
         <g key={hi}>
-          <rect
-            x={hand.palm.x}
-            y={hand.palm.y}
-            width={hand.palm.w}
-            height={hand.palm.h}
-            rx={hand.palm.rx}
-            className="fill-card"
-            stroke={OUTLINE}
-            strokeWidth={sw}
-          />
-          <path
-            d={capsule(hand.thumb.x1, hand.thumb.y1, hand.thumb.x2, hand.thumb.y2, hand.thumb.r)}
-            className="fill-card"
-            stroke={OUTLINE}
-            strokeWidth={sw}
-          />
-          {hand.fingers.map((f) =>
-            f.id === active?.fingerId ? null : (
-              <path
-                key={f.id}
-                d={capsule(f.bx, f.by, f.tx, f.ty, f.r)}
-                className="fill-card"
-                stroke={OUTLINE}
-                strokeWidth={sw}
-              />
-            ),
-          )}
+          {[true, false].map(outline => (
+            <g key={String(outline)} fill="var(--hand-fill)" stroke={outline ? OUTLINE : 'none'} strokeWidth={sw * 1.6}>
+              <rect x={palm.x} y={palm.y} width={palm.w} height={palm.h} rx={palm.rx} />
+              <path d={capsule(thumb.x1, thumb.y1, thumb.x2, thumb.y2, thumb.r)} />
+              {fingers.map(f => f.id !== active?.fingerId && (
+                <path key={f.id} d={capsule(f.bx, f.by, f.tx, f.ty, f.r)} />
+              ))}
+            </g>
+          ))}
         </g>
       ))}
 
@@ -309,7 +292,8 @@ export default function FingerGuide({ containerRef, keyRefs, targetChar, wrongCh
             d={traj}
             fill="none"
             stroke={active.color}
-            strokeWidth={4.5 * s}
+            strokeWidth={4 * s}
+            strokeDasharray={`${4 * s} ${8 * s}`}
             strokeLinecap="round"
             opacity={0.7}
           />

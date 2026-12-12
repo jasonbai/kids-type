@@ -32,6 +32,7 @@ export default function ReviewPage() {
     <SessionRunner
       title="到期复习"
       badge="复习"
+      kind="review"
       items={items}
       mode={mode}
       onResult={(r) => dispatch({ type: 'RESULT', result: r })}
